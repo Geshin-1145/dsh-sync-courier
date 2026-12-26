@@ -1,0 +1,70 @@
+dsh-sync-courier
+================
+
+This package is an independent implementation whose DSH integration patterns
+were informed by earlier MIT-licensed community plugins:
+
+* dsh-press (https://github.com/FrozMN/dsh-press), a fork of
+  Wystan68/dsh-plugin-sync by Wystan, adapted by FrozMN. Its owner-only
+  webServer route registration, credential-record storage pattern and
+  hand-written ModuleLoader React client structure were used as integration
+  references, with substantial changes for the GitHub transport and the
+  add/remove reconciliation engine.
+  Copyright (c) 2026 Wystan
+  Copyright (c) 2026 FrozMN (modifications)
+
+* shihangya/plugin-sync (https://github.com/shihangya/plugin-sync).
+  Its GitHub REST transport and DSH bundle inventory approach were reviewed as
+  compatibility references. No GitHub OAuth Device Flow code is included here.
+  Copyright (c) 2026 shihangya
+
+Both upstream projects are distributed under the MIT License. Their license
+notices are reproduced below. No upstream package is installed as a runtime
+dependency of this plugin.
+
+---------------------------------------------------------------------------
+MIT License — dsh-press
+
+Copyright (c) 2026 Wystan
+Copyright (c) 2026 FrozMN (modifications)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+MIT License — shihangya/plugin-sync
+
+Copyright (c) 2026 shihangya
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

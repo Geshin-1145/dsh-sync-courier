@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-sync-courier
+      name: dsh-sync-courier
+      config:
+        enabled: true

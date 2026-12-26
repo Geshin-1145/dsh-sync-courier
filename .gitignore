@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+.live-fake-github.json
+.DS_Store

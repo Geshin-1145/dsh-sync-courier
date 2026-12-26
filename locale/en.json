@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plugin sync",
+    "description": "Keep third-party DSH plugins in sync across computers through your own private GitHub repository: new plugins are installed and deleted plugins are removed automatically. It reconciles when DSH opens and checks periodically while running. Only plugin names, versions and install sources are exchanged; plugin settings, credentials, chats and locally linked plugins are excluded. You need a private repository and a GitHub token with Contents read/write access to that repository."
+  }
+}

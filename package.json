@@ -1,0 +1,64 @@
+{
+  "name": "dsh-sync-courier",
+  "version": "0.1.1",
+  "description": "Automatically sync third-party DeepSeek Harness plugins across computers through your own private GitHub repository.",
+  "type": "module",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "docs",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "author": "Geshin-1145",
+  "homepage": "https://github.com/Geshin-1145/dsh-sync-courier#readme",
+  "bugs": {
+    "url": "https://github.com/Geshin-1145/dsh-sync-courier/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Geshin-1145/dsh-sync-courier.git"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check index.js && node --check client.js && node --test"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "plugin-sync",
+    "github"
+  ]
+}
