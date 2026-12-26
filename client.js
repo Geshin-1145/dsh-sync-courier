@@ -374,7 +374,8 @@ window.__ModuleLoader__.load({
     };
 
     const CSS = `
-.dsc-page { position: absolute; inset: 0; overflow: auto; background: var(--dsw-alias-bg-base, #fff); color: var(--dsw-alias-label-primary, #111); }
+.dsc-page { position: relative; flex: 1 1 0%; align-self: stretch; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; min-height: 0; box-sizing: border-box; overflow: hidden; container-type: inline-size; container-name: dsc; background: var(--dsw-alias-bg-base, #fff); color: var(--dsw-alias-label-primary, #111); }
+.dsc-scroll { flex: 1 1 0%; width: 100%; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .dsc-page button, .dsc-page input, .dsc-page select { font-family: inherit; }
 .dsc-inner { max-width: 1080px; margin: 0 auto; padding: calc(24px + var(--dsh-frame-top-clearance, 0px)) 32px 72px; display: flex; flex-direction: column; gap: 18px; }
 .dsc-head { display: flex; align-items: flex-start; gap: 12px; }
@@ -530,13 +531,13 @@ window.__ModuleLoader__.load({
 .dsc-history-detail.bad { color: var(--dsw-alias-state-error-primary, #b91c1c); }
 .dsc-history-row.fail .dsc-row-name { color: var(--dsw-alias-state-error-primary, #b91c1c); }
 .dsc-loading { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 64px 16px; color: var(--dsw-alias-label-secondary, #666); font-size: 13px; }
-.dsc-toasts { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 65; pointer-events: none; }
-.dsc-toast { pointer-events: auto; font-size: 12.5px; line-height: 1.45; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--dsw-alias-border-l1, #ddd); background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1, #fff)); box-shadow: 0 8px 24px rgba(0,0,0,0.12); color: var(--dsw-alias-label-primary, #111); max-width: min(520px, calc(100vw - 32px)); overflow-wrap: anywhere; }
+.dsc-toasts { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 65; width: max-content; max-width: calc(100% - 32px); pointer-events: none; }
+.dsc-toast { pointer-events: auto; font-size: 12.5px; line-height: 1.45; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--dsw-alias-border-l1, #ddd); background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-1, #fff)); box-shadow: 0 8px 24px rgba(0,0,0,0.12); color: var(--dsw-alias-label-primary, #111); max-width: min(520px, calc(100% - 32px)); overflow-wrap: anywhere; }
 .dsc-toast.error { border-color: var(--dsw-alias-state-error-primary, #dc2626); color: var(--dsw-alias-state-error-primary, #b91c1c); }
 .dsc-toast.success { border-color: var(--dsw-alias-state-success-primary, #16a34a); }
-@media (max-width: 900px) { .dsc-setup-grid { grid-template-columns: 1fr; gap: 22px; } .dsc-hero { padding-top: 2px; } .dsc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dsc-conn-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 190px; } }
-@media (max-width: 760px) { .dsc-grid { grid-template-columns: 1fr; } .dsc-inner { padding: calc(18px + var(--dsh-frame-top-clearance, 0px)) 16px 56px; } .dsc-head { flex-wrap: wrap; } .dsc-head-actions { padding-top: 0; margin-left: auto; } .dsc-conn-main { flex-wrap: wrap; } .dsc-conn-actions { margin-left: 55px; max-width: none; justify-content: flex-start; } .dsc-history-time { width: 78px; } }
-@media (max-width: 480px) { .dsc-stats { grid-template-columns: 1fr 1fr; gap: 9px; } .dsc-stat { padding: 11px 12px; } .dsc-hero-title { font-size: 26px; } .dsc-head-actions { width: 100%; justify-content: flex-start; } .dsc-conn-actions { margin-left: 0; } }
+@container dsc (max-width: 900px) { .dsc-setup-grid { grid-template-columns: 1fr; gap: 22px; } .dsc-hero { padding-top: 2px; } .dsc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dsc-conn-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 190px; } }
+@container dsc (max-width: 760px) { .dsc-grid { grid-template-columns: 1fr; } .dsc-inner { padding: calc(18px + var(--dsh-frame-top-clearance, 0px)) 16px 56px; } .dsc-head { flex-wrap: wrap; } .dsc-head-actions { padding-top: 0; margin-left: auto; } .dsc-conn-main { flex-wrap: wrap; } .dsc-conn-actions { margin-left: 55px; max-width: none; justify-content: flex-start; } .dsc-history-time { width: 78px; } }
+@container dsc (max-width: 480px) { .dsc-stats { grid-template-columns: 1fr 1fr; gap: 9px; } .dsc-stat { padding: 11px 12px; } .dsc-hero-title { font-size: 26px; } .dsc-head-actions { width: 100%; justify-content: flex-start; } .dsc-conn-actions { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .dsc-spin, .dsc-progress-track.indeterminate .dsc-progress-fill { animation: none; } .dsc-progress-track.indeterminate .dsc-progress-fill { left: 0; width: 100%; opacity: 0.45; } .dsc-switch-knob, .dsc-switch { transition: none; } }
 `;
 
@@ -1578,55 +1579,59 @@ window.__ModuleLoader__.load({
         h('style', null, CSS),
         h(
           'div',
-          { className: 'dsc-inner' },
+          { className: 'dsc-scroll' },
           h(
-            'header',
-            { className: 'dsc-head' },
-            Btn({ children: [h(GlyphBack, { key: 'glyph' }), t('back.label')], kind: 'ghost', className: 'dsc-back', title: t('back.title'), onClick: exitToHome }),
+            'div',
+            { className: 'dsc-inner' },
             h(
-              'div',
-              { className: 'dsc-head-main' },
-              h('h2', { className: 'dsc-title' }, t('page.title')),
-              h('p', { className: 'dsc-subtitle' }, t(connected ? 'page.subtitle.connected' : 'page.subtitle.setup')),
-            ),
-            h(
-              'div',
-              { className: 'dsc-head-actions' },
-              h('span', { className: 'dsc-status' }, h('span', { className: `dsc-dot ${statusTone}` }), h('span', null, t(statusKey))),
-              Btn({
-                children: t('common.refresh'),
-                kind: 'ghost',
-                disabled: actionBusy === 'refresh' || state.status === 'loading',
-                onClick: () => void load(false),
-              }),
-            ),
-          ),
-
-          state.status === 'error' && state.data === undefined
-            ? h('div', { className: 'dsc-error', role: 'alert' }, t('common.error', { message: localizedError(t, state.error, errorMessageOf(state.error, '')) }))
-            : null,
-          state.status === 'error' && state.data !== undefined
-            ? h('div', { className: 'dsc-banner bad', role: 'alert' }, h('div', { className: 'dsc-banner-icon' }, h(GlyphAlert, { size: 15 })), h('div', { className: 'dsc-banner-copy' }, h('div', { className: 'dsc-banner-title' }, t('common.error', { message: localizedError(t, state.error, errorMessageOf(state.error, '')) }))))
-            : null,
-
-          data === undefined && state.status !== 'error'
-            ? h('div', { className: 'dsc-loading' }, h(Spinner, { size: 17 }), t('common.loading'))
-            : null,
-          data === undefined && state.status === 'error'
-            ? h(
+              'header',
+              { className: 'dsc-head' },
+              Btn({ children: [h(GlyphBack, { key: 'glyph' }), t('back.label')], kind: 'ghost', className: 'dsc-back', title: t('back.title'), onClick: exitToHome }),
+              h(
                 'div',
-                { className: 'dsc-card' },
-                h(
-                  Btn,
-                  {
-                    kind: 'primary',
-                    onClick: () => void load(true),
-                  },
-                  t('common.refresh'),
-                ),
-              )
-            : null,
-          data !== undefined ? (connected ? renderConnected() : renderSetup()) : null,
+                { className: 'dsc-head-main' },
+                h('h2', { className: 'dsc-title' }, t('page.title')),
+                h('p', { className: 'dsc-subtitle' }, t(connected ? 'page.subtitle.connected' : 'page.subtitle.setup')),
+              ),
+              h(
+                'div',
+                { className: 'dsc-head-actions' },
+                h('span', { className: 'dsc-status' }, h('span', { className: `dsc-dot ${statusTone}` }), h('span', null, t(statusKey))),
+                Btn({
+                  children: t('common.refresh'),
+                  kind: 'ghost',
+                  disabled: actionBusy === 'refresh' || state.status === 'loading',
+                  onClick: () => void load(false),
+                }),
+              ),
+            ),
+
+            state.status === 'error' && state.data === undefined
+              ? h('div', { className: 'dsc-error', role: 'alert' }, t('common.error', { message: localizedError(t, state.error, errorMessageOf(state.error, '')) }))
+              : null,
+            state.status === 'error' && state.data !== undefined
+              ? h('div', { className: 'dsc-banner bad', role: 'alert' }, h('div', { className: 'dsc-banner-icon' }, h(GlyphAlert, { size: 15 })), h('div', { className: 'dsc-banner-copy' }, h('div', { className: 'dsc-banner-title' }, t('common.error', { message: localizedError(t, state.error, errorMessageOf(state.error, '')) }))))
+              : null,
+
+            data === undefined && state.status !== 'error'
+              ? h('div', { className: 'dsc-loading' }, h(Spinner, { size: 17 }), t('common.loading'))
+              : null,
+            data === undefined && state.status === 'error'
+              ? h(
+                  'div',
+                  { className: 'dsc-card' },
+                  h(
+                    Btn,
+                    {
+                      kind: 'primary',
+                      onClick: () => void load(true),
+                    },
+                    t('common.refresh'),
+                  ),
+                )
+              : null,
+            data !== undefined ? (connected ? renderConnected() : renderSetup()) : null,
+          ),
         ),
         h('div', { className: 'dsc-toasts', 'aria-live': 'polite' }, toasts.map((toast) => h('div', { key: toast.id, className: `dsc-toast ${toast.tone ?? ''}` }, toast.message))),
       );

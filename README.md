@@ -12,7 +12,7 @@ Keep the plugin sets of two or more computers in step through your own **private
 
 The courier exchanges a small plugin inventory only. Plugin settings, API keys, chats, sessions, and locally linked plugins never leave the computer.
 
-> **Status:** early public release, `v0.1.1`. Tested on Windows 11 with DSH `0.3.0-rc.4` and `0.4.0-rc.1`. Not yet published to npm. For the current build, download the release tarball or install from a checkout.
+> **Status:** early public release, `v0.1.2`. Tested on Windows 11 with DSH `0.3.0-rc.4` and `0.4.0-rc.1`. Not yet published to npm. For the current build, download the release tarball or install from a checkout.
 
 ## Why another sync plugin?
 
@@ -100,7 +100,7 @@ Two independent switches control behavior:
 
 ### From the release tarball (recommended)
 
-1. Download `dsh-sync-courier-0.1.1.tgz` from the repository's **Releases** page.
+1. Download `dsh-sync-courier-0.1.2.tgz` from the repository's **Releases** page.
 2. Extract it to a permanent folder. The extracted archive contains a `package/` folder with `package.json` inside.
 3. In DSH, open **Settings → Plugins → Add plugin** and install from that local folder, or let an Agent install the extracted directory/package with DSH's plugin manager.
 4. **Fully quit DSH, including any tray process, and reopen it** before relying on automatic background changes. The left sidebar should now show **Plugin sync** (插件同步).

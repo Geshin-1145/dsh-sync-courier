@@ -100,3 +100,26 @@ test('client source uses host theme tokens and does not import privileged DSH cl
   assert.equal(source.includes('cancelDisconnectRef.current?.focus()'), true);
   assert.equal(source.includes('dsc-pref-row'), true);
 });
+
+test('client page stays in the host main-panel flow and responds to its own available width', () => {
+  const { source } = loadClient();
+  const cssStart = source.indexOf('const CSS = `');
+  const cssEnd = source.indexOf('`;', cssStart);
+  assert.ok(cssStart > 0 && cssEnd > cssStart, 'client should ship its scoped CSS as a constant');
+  const css = source.slice(cssStart, cssEnd);
+  const pageRule = css.match(/\.dsc-page \{([^}]*)\}/);
+  assert.ok(pageRule, 'expected a .dsc-page rule');
+  // The main slot sits inside a non-positioned center column in the host frame.
+  // An absolutely positioned page anchors to the whole frame and covers the sidebar.
+  assert.match(pageRule[1], /position:\s*relative;/);
+  assert.doesNotMatch(pageRule[1], /position:\s*(?:absolute|fixed);/);
+  assert.match(pageRule[1], /flex:\s*1 1 0%;/);
+  assert.match(pageRule[1], /min-width:\s*0;/);
+  assert.match(pageRule[1], /overflow:\s*hidden;/);
+  assert.match(pageRule[1], /container-type:\s*inline-size;/);
+  assert.match(css, /\.dsc-scroll \{[^}]*overflow:\s*auto;/);
+  assert.match(css, /@container dsc \(max-width: 900px\)/);
+  assert.match(css, /@container dsc \(max-width: 760px\)/);
+  assert.equal(/@media\s*\(max-width:/.test(css), false, 'layout breakpoints must follow the main panel, not the viewport');
+  assert.equal(source.includes("{ className: 'dsc-scroll' }"), true);
+});
