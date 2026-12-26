@@ -176,7 +176,7 @@ Automated tests use an in-process GitHub API fake and require no external networ
 node --test
 ```
 
-All 30 tests pass. They cover source validation and replay safety, manifest merging and tombstones, the GitHub REST client, conflict retry, two-engine add/delete/reinstall flows, Cordis host routes and authorization, credential separation, and the client bundle/translation/focus checks.
+All 31 tests pass. They cover source validation and replay safety, manifest merging and tombstones, the GitHub REST client, conflict retry, two-engine add/delete/reinstall flows, Cordis host routes and authorization, credential separation, and the client bundle/translation/focus and narrow-layout containment checks.
 
 Manual verification:
 
