@@ -248,7 +248,7 @@ export function makePluginManager(initial = []) {
 export const baseBundles = (version = '0.3.0-rc.4') => [
   { name: '@deepseek-ai/dsh-base', version, availability: 'profile', enabled: true, source: undefined },
   { name: '@deepseek-ai/dsh-web-app', version, availability: 'profile', enabled: true },
-  { name: 'dsh-sync-courier', version: '0.1.2', availability: 'profile', enabled: true, source: 'link:D:\\Work\\dsh-sync-courier' },
+  { name: 'dsh-sync-courier', version: '0.1.3', availability: 'profile', enabled: true, source: 'link:D:\\Work\\dsh-sync-courier' },
   { name: 'dshmarket', version: '1.89.1', availability: 'profile', enabled: true, source: 'dshmarket@1.89.1' },
 ];
 

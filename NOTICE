@@ -1,6 +1,13 @@
 dsh-sync-courier
 ================
 
+dsh-sync-courier is source-available under the MIT + NO CLAUDE License
+(MITNC-1.0). The complete text, copyright notice and SPDX identifier are in
+the LICENSE file at the package root. That license applies to this project's
+original work; it does not replace or revoke the separate upstream notices
+reproduced below for the community projects whose integration patterns
+informed this implementation.
+
 This package is an independent implementation whose DSH integration patterns
 were informed by earlier MIT-licensed community plugins:
 
@@ -19,8 +26,9 @@ were informed by earlier MIT-licensed community plugins:
   Copyright (c) 2026 shihangya
 
 Both upstream projects are distributed under the MIT License. Their license
-notices are reproduced below. No upstream package is installed as a runtime
-dependency of this plugin.
+notices are reproduced below and remain in effect for their respective
+copyright holders and contributions. No upstream package is installed as a
+runtime dependency of this plugin.
 
 ---------------------------------------------------------------------------
 MIT License — dsh-press

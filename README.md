@@ -12,7 +12,7 @@ Keep the plugin sets of two or more computers in step through your own **private
 
 The courier exchanges a small plugin inventory only. Plugin settings, API keys, chats, sessions, and locally linked plugins never leave the computer.
 
-> **Status:** early public release, `v0.1.2`. Tested on Windows 11 with DSH `0.3.0-rc.4` and `0.4.0-rc.1`. Not yet published to npm. For the current build, download the release tarball or install from a checkout.
+> **Status:** early public release, `v0.1.3`. Tested on Windows 11 with DSH `0.3.0-rc.4` and `0.4.0-rc.1`. Not yet published to npm. For the current build, download the release tarball or install from a checkout.
 
 ## Why another sync plugin?
 
@@ -100,7 +100,7 @@ Two independent switches control behavior:
 
 ### From the release tarball (recommended)
 
-1. Download `dsh-sync-courier-0.1.2.tgz` from the repository's **Releases** page.
+1. Download `dsh-sync-courier-0.1.3.tgz` from the repository's **Releases** page.
 2. Extract it to a permanent folder. The extracted archive contains a `package/` folder with `package.json` inside.
 3. In DSH, open **Settings → Plugins → Add plugin** and install from that local folder, or let an Agent install the extracted directory/package with DSH's plugin manager.
 4. **Fully quit DSH, including any tray process, and reopen it** before relying on automatic background changes. The left sidebar should now show **Plugin sync** (插件同步).
@@ -220,4 +220,8 @@ To uninstall a plugin that was synchronized to another computer, uninstall it on
 
 ## License and acknowledgements
 
-[MIT](LICENSE). DSH integration patterns were informed by the community MIT projects `dsh-press` and `shihangya/plugin-sync`; attribution and license notices are in [`NOTICE`](NOTICE). This is an independent implementation and has no runtime dependency on those projects.
+This project is source-available under the **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)** (SPDX: `LicenseRef-MITNC-1.0`, frozen upstream version `v1.0`). It grants MIT-style rights to use, copy, modify, distribute, and sell the work to everyone except the Excluded Parties defined in Section 2 (Anthropic, PBC, its affiliates, and certain parties acting for them). It is not OSI-approved open-source software because it excludes a named party. npm packaging uses `SEE LICENSE IN LICENSE` for this custom license.
+
+Versions released before the license change, through `v0.1.2`, remain available under the MIT License; those earlier grants are not revoked. The license text was adopted from [The Shop's MITNC-1.0](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE) with this project's copyright notice.
+
+DSH integration patterns were informed by the community MIT projects `dsh-press` and `shihangya/plugin-sync`; their attribution and upstream MIT notices are retained in [`NOTICE`](NOTICE) and are separate from this project's license. This is an independent implementation and has no runtime dependency on those projects.

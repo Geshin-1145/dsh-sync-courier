@@ -12,7 +12,7 @@
 
 同步器只交换一份很小的插件清单，不上传插件配置、API 密钥、聊天记录、会话，也不碰本地路径链接插件。
 
-> **当前状态：** 早期公开版本 `v0.1.2`，已在 Windows 11 上分别用 DSH `0.3.0-rc.4` 与 `0.4.0-rc.1` 实测。尚未发布到 npm；请从 GitHub Releases 下载压缩包，或直接从源码目录安装。
+> **当前状态：** 早期公开版本 `v0.1.3`，已在 Windows 11 上分别用 DSH `0.3.0-rc.4` 与 `0.4.0-rc.1` 实测。尚未发布到 npm；请从 GitHub Releases 下载压缩包，或直接从源码目录安装。
 
 ## 它解决什么
 
@@ -100,7 +100,7 @@
 
 ### 从 Release 压缩包安装（推荐）
 
-1. 到本仓库 **Releases** 页面下载 `dsh-sync-courier-0.1.2.tgz`。
+1. 到本仓库 **Releases** 页面下载 `dsh-sync-courier-0.1.3.tgz`。
 2. 解压到固定目录，得到内含 `package.json` 的 `package/` 文件夹。
 3. 在 DSH 打开 **设置 → 插件 → 添加插件**，选择从该本地文件夹安装；也可以让 Agent 用 DSH 插件管理器安装该目录或压缩包。
 4. **完整退出 DSH（包括托盘进程）再重新打开**，然后再依赖后台自动同步。左侧功能栏会出现 **插件同步**。
@@ -220,4 +220,8 @@ dsh-sync-courier/
 
 ## 许可与致谢
 
-[MIT](LICENSE)。DSH 集成方式参考了社区 MIT 项目 `dsh-press` 与 `shihangya/plugin-sync`，署名和许可文本见 [`NOTICE`](NOTICE)。本项目为独立实现，不把上述项目作为运行时依赖。
+本项目采用 [**MIT + NO CLAUDE License（MITNC-1.0）**](LICENSE)，属于源代码可用许可，而非 OSI 认可的开源许可（SPDX：`LicenseRef-MITNC-1.0`，采用上游已冻结的 `v1.0` 原文）。它向除第 2 条定义的 Excluded Party（Anthropic, PBC、其关联方及为其行事的特定主体）之外的任何人授予类似 MIT 的使用、复制、修改、分发、再许可和销售权利。npm 包元数据对这个自定义许可使用 `SEE LICENSE IN LICENSE`。
+
+许可证变更前发布的 `v0.1.2` 及更早版本仍按 MIT License 提供，已有的 MIT 授权不因本次变更而撤销。本项目的许可正文取自 [The Shop 的 MITNC-1.0](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)，仅将版权人替换为本项目版权声明。
+
+DSH 集成方式参考了社区 MIT 项目 `dsh-press` 与 `shihangya/plugin-sync`；它们的署名与上游 MIT 许可文本保留在 [`NOTICE`](NOTICE)，与本项目自身许可相互独立。本项目为独立实现，不把上述项目作为运行时依赖。
